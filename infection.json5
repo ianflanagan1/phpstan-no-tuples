@@ -1,0 +1,22 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": ["src"]
+    },
+    // Lists every mutant that escaped or wasn't covered, with its diff
+    "logs": {
+        "text": "php://stderr"
+    },
+    // Every mutant must be killed. Ignore one only when it can't change behaviour, under
+    // "mutators", with a comment saying why.
+    "minMsi": 100,
+    "minCoveredMsi": 100,
+    "mutators": {
+        "@default": true,
+        // A parameter's `var` is a Variable with a string name in every file that parses, and
+        // PHPStan runs no rule on one that doesn't, so neither half of the test is ever false
+        "LogicalAnd": {
+            "ignore": ["IanFlanagan\\PhpstanRules\\NoTuples\\Tuple::parameterError"]
+        }
+    }
+}

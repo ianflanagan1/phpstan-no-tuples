@@ -1,0 +1,13 @@
+services:
+    -
+        class: IanFlanagan\PhpstanRules\NoTuples\NoTuplesInFunctionsRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanRules\NoTuples\NoTuplesInMethodsRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: IanFlanagan\PhpstanRules\NoTuples\NoTuplesInPropertiesRule
+        tags:
+            - phpstan.rules.rule
