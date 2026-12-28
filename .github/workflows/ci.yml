@@ -20,4 +20,7 @@ jobs:
       - run: vendor/bin/phpunit
       - run: vendor/bin/phpstan analyse --no-progress
       - run: vendor/bin/pint --test
-      - run: vendor/bin/infection --threads=max --no-progress --with-uncovered --show-mutations=0
+      # PHP 8.3 skips the test of property hooks, which came with 8.4, so mutants only it kills would
+      # escape there.
+      - if: matrix.php != '8.3'
+        run: vendor/bin/infection --threads=max --no-progress --with-uncovered --show-mutations=0
